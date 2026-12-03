@@ -1,0 +1,52 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "runtime": "Node.js 22 + modern browser",
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "opening",
+      "command": "npm run check -- opening"
+    },
+    {
+      "workflow_id": "draw",
+      "command": "npm run check -- draw"
+    },
+    {
+      "workflow_id": "takeout",
+      "command": "npm run check -- takeout"
+    },
+    {
+      "workflow_id": "protection",
+      "command": "npm run check -- protection"
+    },
+    {
+      "workflow_id": "curled",
+      "command": "npm run check -- curled"
+    },
+    {
+      "workflow_id": "scoring",
+      "command": "npm run check -- scoring"
+    },
+    {
+      "workflow_id": "hammer",
+      "command": "npm run check -- hammer"
+    },
+    {
+      "workflow_id": "regulation",
+      "command": "npm run check -- regulation"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "npm run check -- replay"
+    },
+    {
+      "workflow_id": "tie",
+      "command": "npm run check -- tie"
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "name": "后手壶线",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "aim",
+      "paths": [
+        "domain/aim.js"
+      ],
+      "responsibility": "提供 pointAt 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/guards.js",
+        "domain/settle.js"
+      ]
+    },
+    {
+      "id": "collision",
+      "paths": [
+        "domain/collision.js"
+      ],
+      "responsibility": "提供 resolveContact 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/settle.js"
+      ]
+    },
+    {
+      "id": "distance",
+      "paths": [
+        "domain/distance.js"
+      ],
+      "responsibility": "提供 distance、laterally 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/collision.js",
+        "domain/guards.js",
+        "domain/house.js"
+      ]
+    },
+    {
+      "id": "end",
+      "paths": [
+        "domain/end.js"
+      ],
+      "responsibility": "提供 closeEnd 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/step.js"
+      ]
+    },
+    {
+      "id": "guards",
+      "paths": [
+        "domain/guards.js"
+      ],
+      "responsibility": "提供 obstruction 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/settle.js"
+      ]
+    },
+    {
+      "id": "house",
+      "paths": [
+        "domain/house.js"
+      ],
+      "responsibility": "提供 measure、inHouse 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/protection.js",
+        "domain/scoring.js"
+      ]
+    },
+    {
+      "id": "landing",
+      "paths": [
+        "domain/landing.js"
+      ],
+      "responsibility": "提供 destination 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/settle.js",
+        "main.js"
+      ]
+    },
+    {
+      "id": "match",
+      "paths": [
+        "domain/match.js"
+      ],
+      "responsibility": "提供 newMatch、finish、nextEnd 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/end.js",
+        "domain/replay.js",
+        "main.js"
+      ]
+    },
+    {
+      "id": "opponent",
+      "paths": [
+        "domain/opponent.js"
+      ],
+      "responsibility": "提供 opponent 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/player-turn.js"
+      ]
+    },
+    {
+      "id": "player-turn",
+      "paths": [
+        "domain/player-turn.js"
+      ],
+      "responsibility": "提供 awaitHuman、play 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "protection",
+      "paths": [
+        "domain/protection.js"
+      ],
+      "responsibility": "提供 violation 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/opponent.js",
+        "domain/step.js"
+      ]
+    },
+    {
+      "id": "removals",
+      "paths": [
+        "domain/removals.js"
+      ],
+      "responsibility": "提供 partition 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/settle.js"
+      ]
+    },
+    {
+      "id": "replay",
+      "paths": [
+        "domain/replay.js"
+      ],
+      "responsibility": "提供 encode、replay 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/replay-file.js"
+      ]
+    },
+    {
+      "id": "rink",
+      "paths": [
+        "domain/rink.js"
+      ],
+      "responsibility": "提供 limits、onSheet 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/house.js",
+        "domain/removals.js",
+        "ui/board.js"
+      ]
+    },
+    {
+      "id": "rules",
+      "paths": [
+        "domain/rules.js"
+      ],
+      "responsibility": "提供 stonesPerEnd、protectedDeliveries、regulationEnds 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/match.js",
+        "domain/protection.js",
+        "domain/step.js"
+      ]
+    },
+    {
+      "id": "scoring",
+      "paths": [
+        "domain/scoring.js"
+      ],
+      "responsibility": "提供 scoring 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/end.js",
+        "domain/opponent.js",
+        "main.js"
+      ]
+    },
+    {
+      "id": "settle",
+      "paths": [
+        "domain/settle.js"
+      ],
+      "responsibility": "提供 settle 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/opponent.js",
+        "domain/step.js"
+      ]
+    },
+    {
+      "id": "shots",
+      "paths": [
+        "domain/shots.js"
+      ],
+      "responsibility": "提供 kinds、turns、shot 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/step.js",
+        "ui/controls.js",
+        "ui/log.js"
+      ]
+    },
+    {
+      "id": "step",
+      "paths": [
+        "domain/step.js"
+      ],
+      "responsibility": "提供 step 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/player-turn.js",
+        "domain/replay.js"
+      ]
+    },
+    {
+      "id": "tactics",
+      "paths": [
+        "domain/tactics.js"
+      ],
+      "responsibility": "提供 tactics 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/opponent.js"
+      ]
+    },
+    {
+      "id": "teams",
+      "paths": [
+        "domain/teams.js"
+      ],
+      "responsibility": "提供 names、rival 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/match.js",
+        "domain/step.js",
+        "domain/transfer.js",
+        "ui/log.js",
+        "ui/readings.js",
+        "ui/score.js"
+      ]
+    },
+    {
+      "id": "transfer",
+      "paths": [
+        "domain/transfer.js"
+      ],
+      "responsibility": "提供 nextHammer 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/end.js"
+      ]
+    },
+    {
+      "id": "main",
+      "paths": [
+        "main.js"
+      ],
+      "responsibility": "接收页面交互并串接当前项目状态与领域工作流。",
+      "consumers": []
+    },
+    {
+      "id": "ui-board",
+      "paths": [
+        "ui/board.js"
+      ],
+      "responsibility": "提供 drawBoard 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-controls",
+      "paths": [
+        "ui/controls.js"
+      ],
+      "responsibility": "提供 install、decision 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-elements",
+      "paths": [
+        "ui/elements.js"
+      ],
+      "responsibility": "提供 element、definitionList 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/controls.js",
+        "ui/log.js",
+        "ui/readings.js",
+        "ui/score.js"
+      ]
+    },
+    {
+      "id": "ui-log",
+      "paths": [
+        "ui/log.js"
+      ],
+      "responsibility": "提供 drawLog 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-notice",
+      "paths": [
+        "ui/notice.js"
+      ],
+      "responsibility": "提供 show、handle 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-numbers",
+      "paths": [
+        "ui/numbers.js"
+      ],
+      "responsibility": "提供 bounded 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/controls.js"
+      ]
+    },
+    {
+      "id": "ui-readings",
+      "paths": [
+        "ui/readings.js"
+      ],
+      "responsibility": "提供 readings 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-replay-file",
+      "paths": [
+        "ui/replay-file.js"
+      ],
+      "responsibility": "提供 downloadMatch、openMatch 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-save",
+      "paths": [
+        "ui/save.js"
+      ],
+      "responsibility": "提供 save、saveJson 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/replay-file.js"
+      ]
+    },
+    {
+      "id": "ui-score",
+      "paths": [
+        "ui/score.js"
+      ],
+      "responsibility": "提供 scoreboard 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "opening",
+      "name": "领投安排",
+      "entry": "main.js",
+      "module_ids": [
+        "player-turn",
+        "match",
+        "opponent"
+      ],
+      "steps": [
+        "新局读取后手权，由电脑先投，再交给玩家。",
+        "电脑当前回合由电脑消费；人类成为下一手。"
+      ],
+      "success": "电脑当前回合由电脑消费；人类成为下一手。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- opening"
+    },
+    {
+      "id": "draw",
+      "name": "占据壶营",
+      "entry": "main.js",
+      "module_ids": [
+        "step",
+        "settle",
+        "landing",
+        "scoring"
+      ],
+      "steps": [
+        "示例出手根据投量求落点，裁决后按壶心距离读当前领先。",
+        "未进营的壶保留在场但不给分。"
+      ],
+      "success": "未进营的壶保留在场但不给分。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- draw"
+    },
+    {
+      "id": "takeout",
+      "name": "出界击打",
+      "entry": "main.js",
+      "module_ids": [
+        "settle",
+        "collision",
+        "removals"
+      ],
+      "steps": [
+        "挡线上的第一枚壶承受推移，再按全场边界移除。",
+        "已离场的壶不再参与计分。"
+      ],
+      "success": "已离场的壶不再参与计分。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- takeout"
+    },
+    {
+      "id": "protection",
+      "name": "保护区复位",
+      "entry": "main.js",
+      "module_ids": [
+        "step",
+        "protection",
+        "removals"
+      ],
+      "steps": [
+        "先按同一规则求离场壶，再按保护期和所有权决定是否复位。",
+        "保护期移除对手守壶导致场面恢复，并在记录中标记犯规。"
+      ],
+      "success": "保护期移除对手守壶导致场面恢复，并在记录中标记犯规。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- protection"
+    },
+    {
+      "id": "curled",
+      "name": "曲线绕守",
+      "entry": "main.js",
+      "module_ids": [
+        "aim",
+        "guards",
+        "settle"
+      ],
+      "steps": [
+        "对同一落点分别安排直线和右旋，查找路径上实际挡壶。",
+        "右旋绕开直线会触到的壶。"
+      ],
+      "success": "右旋绕开直线会触到的壶。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- curled"
+    },
+    {
+      "id": "scoring",
+      "name": "结算局分",
+      "entry": "main.js",
+      "module_ids": [
+        "end",
+        "scoring",
+        "house"
+      ],
+      "steps": [
+        "先按壶心距离排序，找到对手最近壶，再累加领先队有效得分。",
+        "同队超出对手最近壶的在场壶不得分。"
+      ],
+      "success": "同队超出对手最近壶的在场壶不得分。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- scoring"
+    },
+    {
+      "id": "hammer",
+      "name": "下局后手权",
+      "entry": "main.js",
+      "module_ids": [
+        "end",
+        "scoring",
+        "transfer"
+      ],
+      "steps": [
+        "按该局结果分配下一局后手权，零分局沿用先前身份。",
+        "有得分时后手给未得分的一方。"
+      ],
+      "success": "有得分时后手给未得分的一方。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- hammer"
+    },
+    {
+      "id": "regulation",
+      "name": "常规局与加赛",
+      "entry": "main.js",
+      "module_ids": [
+        "step",
+        "end",
+        "rules"
+      ],
+      "steps": [
+        "最后一投推进局计数，再由比分决定终局或加赛。",
+        "常规局打平时继续，后续分胜负时结束。"
+      ],
+      "success": "常规局打平时继续，后续分胜负时结束。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- regulation"
+    },
+    {
+      "id": "replay",
+      "name": "交换录像",
+      "entry": "main.js",
+      "module_ids": [
+        "replay",
+        "match",
+        "step"
+      ],
+      "steps": [
+        "将投壶动作交给回放器，重建相同壶位和对局记录。",
+        "动作类型非法时拒绝载入。"
+      ],
+      "success": "动作类型非法时拒绝载入。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- replay"
+    },
+    {
+      "id": "tie",
+      "name": "同距判空白局",
+      "entry": "main.js",
+      "module_ids": [
+        "end",
+        "house",
+        "scoring",
+        "transfer"
+      ],
+      "steps": [
+        "比较双方同距壶，再走空白局的局间裁决。",
+        "双方最近壶同距时不应增加任一队的总分。"
+      ],
+      "success": "双方最近壶同距时不应增加任一队的总分。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- tie"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "领投安排",
+      "占据壶营",
+      "出界击打",
+      "保护区复位",
+      "曲线绕守",
+      "结算局分",
+      "下局后手权",
+      "常规局与加赛",
+      "交换录像",
+      "同距判空白局"
+    ]
+  }
+}

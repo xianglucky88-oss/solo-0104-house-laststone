@@ -9,6 +9,7 @@ import {drawLog} from './ui/log.js';
 import {readings} from './ui/readings.js';
 import {openMatch,downloadMatch} from './ui/replay-file.js';
 import {handle,show} from './ui/notice.js';
+import {schedule} from './domain/scheduler.js';
 const $=id=>document.getElementById(id);
 const form=$('throw'), notice=$('notice');
 let state=awaitHuman(newMatch());

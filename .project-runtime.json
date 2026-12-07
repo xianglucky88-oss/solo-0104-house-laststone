@@ -47,6 +47,14 @@
     {
       "workflow_id": "tie",
       "command": "npm run check -- tie"
+    },
+    {
+      "workflow_id": "qualification",
+      "command": "npm run check -- qualification"
+    },
+    {
+      "workflow_id": "bracket",
+      "command": "npm run check -- bracket"
     }
   ]
 }

@@ -137,7 +137,39 @@
       ],
       "responsibility": "提供 encode、replay 所定义的领域计算或数据。",
       "consumers": [
-        "ui/replay-file.js"
+        "ui/replay-file.js",
+        "domain/qualification.js",
+        "domain/bracket.js"
+      ]
+    },
+    {
+      "id": "qualification",
+      "paths": [
+        "domain/qualification.js"
+      ],
+      "responsibility": "提供 readEntries、qualify、resolveMatchup 所定义的资格赛裁决数据。",
+      "consumers": [
+        "domain/scheduler.js"
+      ]
+    },
+    {
+      "id": "bracket",
+      "paths": [
+        "domain/bracket.js"
+      ],
+      "responsibility": "提供 seed、pairings、assignHammers、arrange 所定义的淘汰赛编排数据。",
+      "consumers": [
+        "domain/scheduler.js"
+      ]
+    },
+    {
+      "id": "scheduler",
+      "paths": [
+        "domain/scheduler.js"
+      ],
+      "responsibility": "提供 schedule 所定义的报名表与录像到淘汰赛首轮的顶层编排数据。",
+      "consumers": [
+        "main.js"
       ]
     },
     {
@@ -529,6 +561,42 @@
       "success": "双方最近壶同距时不应增加任一队的总分。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- tie"
+    },
+    {
+      "id": "qualification",
+      "name": "资格赛裁决",
+      "entry": "main.js",
+      "module_ids": [
+        "qualification",
+        "replay",
+        "match",
+        "step"
+      ],
+      "steps": [
+        "报名表同编号须同队色，对阵各合法录像共同投次须同实投、共同首局后手须一致，冲突即停排。",
+        "按最长合法录像重算一次胜负、局分及首局后手；未完赛不计成绩、后手或交手。"
+      ],
+      "success": "按最长合法录像重算一次胜负、局分及首局后手，未完赛不计成绩、后手或交手。",
+      "failure": "出现队色、实投或首局后手冲突，或录像无法完赛重放。",
+      "verification": "npm run check -- qualification"
+    },
+    {
+      "id": "bracket",
+      "name": "淘汰赛编排",
+      "entry": "main.js",
+      "module_ids": [
+        "scheduler",
+        "bracket",
+        "qualification",
+        "replay"
+      ],
+      "steps": [
+        "按胜场、净壶分降序与报名号升序取偶数名额，上下半区一对一避开已交手队，使种子差平方和最小。",
+        "高种子琥珀、低种子青，首局后手优先归资格赛后手严格较少者且本轮累计不超限，按派定安排重开录像。"
+      ],
+      "success": "无整轮解不开赛；否则按派定队色与后手以同一安排重开，前手先投、正常计分与交接。",
+      "failure": "上下半区无避战整轮解，或任一队本轮累计后手超过上限。",
+      "verification": "npm run check -- bracket"
     }
   ],
   "complexity": {
@@ -542,7 +610,9 @@
       "下局后手权",
       "常规局与加赛",
       "交换录像",
-      "同距判空白局"
+      "同距判空白局",
+      "资格赛裁决",
+      "淘汰赛编排"
     ]
   }
 }

@@ -1,0 +1,33 @@
+{
+  "id": "WO-DOUBLE-001",
+  "name": "两壶连打训练示例工单",
+  "description": "出手壶过 G1 后首碰对手壶 A，A 被推移过 G2 再连碰对手壶 B；两指定对手壶出界，己壶留营。",
+  "turn": 6,
+  "initialBoard": [
+    {"id": 11, "team": "amber", "x": 6.0, "y": 20.0},
+    {"id": 21, "team": "amber", "x": 6.0, "y": 29.0},
+    {"id": 31, "team": "teal", "x": 3.2, "y": 21.0}
+  ],
+  "gates": {
+    "41": {
+      "a": {"x": 5.2, "y": 15.5},
+      "b": {"x": 6.8, "y": 15.5},
+      "dir": {"x": 0, "y": 1}
+    },
+    "11": {
+      "a": {"x": 5.3, "y": 22.4},
+      "b": {"x": 6.7, "y": 22.4},
+      "dir": {"x": 0, "y": 1}
+    }
+  },
+  "requiredContacts": [11, 21],
+  "ownStayMax": 4.0,
+  "lateral": {"min": 4.5, "max": 7.5},
+  "lateralError": 0.15,
+  "leftRightError": 0.08,
+  "weightError": 0.03,
+  "precision": {"decimals": 2, "step": 0.05},
+  "deliveryTemplate": [
+    {"id": 41, "team": "teal"}
+  ]
+}

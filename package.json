@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "test:drill": "node --test 'solver/test/**/*.test.js'",
+    "solve:example": "node solver/cli.mjs orders/example-order.json"
   }
 }

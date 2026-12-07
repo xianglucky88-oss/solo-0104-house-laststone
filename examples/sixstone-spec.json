@@ -1,0 +1,26 @@
+{
+  "ends": 4,
+  "initialHammer": "amber",
+  "teams": [
+    {
+      "id": "amber",
+      "name": "琥珀",
+      "players": [
+        {"id": "amber1", "eligible": ["one", "two"], "range": [1, 3]},
+        {"id": "amber2", "eligible": ["one", "two"], "range": [1, 3]},
+        {"id": "amber3", "eligible": ["two"]},
+        {"id": "amber4", "eligible": ["one", "two"]}
+      ],
+      "forbiddenPairs": [["amber3", "amber4"]]
+    },
+    {
+      "id": "teal",
+      "name": "松石",
+      "players": [
+        {"id": "teal1", "eligible": ["one", "two"]},
+        {"id": "teal2", "eligible": ["one", "two"]},
+        {"id": "teal3", "eligible": ["two"]}
+      ]
+    }
+  ]
+}

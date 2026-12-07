@@ -1,7 +1,7 @@
 import {regulationEnds} from './rules.js';
 import {rival} from './teams.js';
-export function newMatch() {
-  return {end: 1, turn: 0, hammer: 'amber', next: 'teal', board: [], totals: {amber: 0, teal: 0}, ends: [], history: [], finished: false};
+export function newMatch({gauge = null} = {}) {
+  return {end: 1, turn: 0, hammer: 'amber', next: 'teal', board: [], totals: {amber: 0, teal: 0}, ends: [], history: [], finished: false, gauge, measure: null};
 }
 export function finish(state) {
   return state.end >= regulationEnds && state.totals.amber !== state.totals.teal;

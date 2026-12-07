@@ -42,7 +42,7 @@
       ],
       "responsibility": "提供 closeEnd 所定义的领域计算或数据。",
       "consumers": [
-        "domain/step.js"
+        "domain/measure.js"
       ]
     },
     {
@@ -60,8 +60,9 @@
       "paths": [
         "domain/house.js"
       ],
-      "responsibility": "提供 measure、inHouse 所定义的领域计算或数据。",
+      "responsibility": "提供 reach、measure、inHouse 所定义的领域计算或数据。",
       "consumers": [
+        "domain/measure.js",
         "domain/protection.js",
         "domain/scoring.js"
       ]
@@ -87,6 +88,19 @@
         "domain/end.js",
         "domain/replay.js",
         "main.js"
+      ]
+    },
+    {
+      "id": "measure",
+      "paths": [
+        "domain/measure.js"
+      ],
+      "responsibility": "提供 units、gaugeFor、conclude、addReading 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/replay.js",
+        "domain/step.js",
+        "main.js",
+        "ui/measure.js"
       ]
     },
     {
@@ -231,6 +245,7 @@
         "domain/step.js",
         "domain/transfer.js",
         "ui/log.js",
+        "ui/measure.js",
         "ui/readings.js",
         "ui/score.js"
       ]
@@ -282,6 +297,7 @@
       "consumers": [
         "ui/controls.js",
         "ui/log.js",
+        "ui/measure.js",
         "ui/readings.js",
         "ui/score.js"
       ]
@@ -292,6 +308,16 @@
         "ui/log.js"
       ],
       "responsibility": "提供 drawLog 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-measure",
+      "paths": [
+        "ui/measure.js"
+      ],
+      "responsibility": "提供 installMeasure、readingOf、measurePanel 所定义的页面交互或文件交付。",
       "consumers": [
         "main.js"
       ]
@@ -313,7 +339,8 @@
       ],
       "responsibility": "提供 bounded 所定义的页面交互或文件交付。",
       "consumers": [
-        "ui/controls.js"
+        "ui/controls.js",
+        "ui/measure.js"
       ]
     },
     {
@@ -529,6 +556,90 @@
       "success": "双方最近壶同距时不应增加任一队的总分。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- tie"
+    },
+    {
+      "id": "measure",
+      "name": "末投量壶",
+      "entry": "main.js",
+      "module_ids": [
+        "measure",
+        "step",
+        "end",
+        "match"
+      ],
+      "steps": [
+        "开赛可选量壶制与量尺单位，末投后按原营区确定可计壶并开量。",
+        "读数未达成一致前保留盘面并禁止下一局出手，确认后才更新总分、交后手或完赛。"
+      ],
+      "success": "读数未达成一致前保留盘面并禁止下一局出手，确认后才更新总分、交后手或完赛。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- measure"
+    },
+    {
+      "id": "absolute",
+      "name": "绝对读数",
+      "entry": "main.js",
+      "module_ids": [
+        "measure",
+        "end",
+        "transfer"
+      ],
+      "steps": [
+        "绝对闭区间与默认刻度范围取交集，默认上限为营区最远合法距离向下取整。",
+        "所有可行读数组给出同一队和同一组得分壶时才宣布局分。"
+      ],
+      "success": "所有可行读数组给出同一队和同一组得分壶时才宣布局分。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- absolute"
+    },
+    {
+      "id": "difference",
+      "name": "差值读数",
+      "entry": "main.js",
+      "module_ids": [
+        "measure",
+        "end"
+      ],
+      "steps": [
+        "接受有符号的两壶距离差闭区间，与绝对读数共同约束可行刻度。",
+        "同刻度算等距，按原规则对可行真实距离计分。"
+      ],
+      "success": "同刻度算等距，按原规则对可行真实距离计分。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- difference"
+    },
+    {
+      "id": "contradict",
+      "name": "矛盾补测",
+      "entry": "main.js",
+      "module_ids": [
+        "measure"
+      ],
+      "steps": [
+        "与已有记录矛盾的补测被拒绝，裁决状态保持不变。",
+        "裁决确认后不再接受补测，总分不再变动。"
+      ],
+      "success": "裁决确认后不再接受补测，总分不再变动。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- contradict"
+    },
+    {
+      "id": "measurereplay",
+      "name": "量壶录像",
+      "entry": "main.js",
+      "module_ids": [
+        "replay",
+        "measure",
+        "match",
+        "step"
+      ],
+      "steps": [
+        "录像重开可继续未完量壶，完成后保留裁决及读数。",
+        "相同的有效读数集合给出一致的裁决和下一投资格。"
+      ],
+      "success": "相同的有效读数集合给出一致的裁决和下一投资格。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- measurereplay"
     }
   ],
   "complexity": {
@@ -542,7 +653,12 @@
       "下局后手权",
       "常规局与加赛",
       "交换录像",
-      "同距判空白局"
+      "同距判空白局",
+      "末投量壶",
+      "绝对读数",
+      "差值读数",
+      "矛盾补测",
+      "量壶录像"
     ]
   }
 }

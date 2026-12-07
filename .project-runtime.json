@@ -47,6 +47,26 @@
     {
       "workflow_id": "tie",
       "command": "npm run check -- tie"
+    },
+    {
+      "workflow_id": "measure",
+      "command": "npm run check -- measure"
+    },
+    {
+      "workflow_id": "absolute",
+      "command": "npm run check -- absolute"
+    },
+    {
+      "workflow_id": "difference",
+      "command": "npm run check -- difference"
+    },
+    {
+      "workflow_id": "contradict",
+      "command": "npm run check -- contradict"
+    },
+    {
+      "workflow_id": "measurereplay",
+      "command": "npm run check -- measurereplay"
     }
   ]
 }

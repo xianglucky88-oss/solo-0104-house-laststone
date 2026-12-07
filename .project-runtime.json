@@ -47,6 +47,26 @@
     {
       "workflow_id": "tie",
       "command": "npm run check -- tie"
+    },
+    {
+      "workflow_id": "auction",
+      "command": "npm run check -- auction"
+    },
+    {
+      "workflow_id": "trainingEnd",
+      "command": "npm run check -- trainingEnd"
+    },
+    {
+      "workflow_id": "trainingReplay",
+      "command": "npm run check -- trainingReplay"
+    },
+    {
+      "workflow_id": "trainingReopen",
+      "command": "npm run check -- trainingReopen"
+    },
+    {
+      "workflow_id": "legacyReplay",
+      "command": "npm run check -- legacyReplay"
     }
   ]
 }

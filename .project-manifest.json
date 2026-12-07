@@ -36,6 +36,49 @@
       ]
     },
     {
+      "id": "auction",
+      "paths": [
+        "domain/auction.js"
+      ],
+      "responsibility": "提供暗标训练赛配置、密封锁定、揭晓与重开领域状态。",
+      "consumers": [
+        "domain/replay.js",
+        "ui/auction-panel.js",
+        "ui/training-setup.js"
+      ]
+    },
+    {
+      "id": "auction-opt",
+      "paths": [
+        "domain/auction-opt.js"
+      ],
+      "responsibility": "在两套配额和逐队上限下计算中标价总和最大的后手排局。",
+      "consumers": [
+        "domain/auction.js",
+        "domain/replay.js"
+      ]
+    },
+    {
+      "id": "auction-end",
+      "paths": [
+        "domain/auction-end.js"
+      ],
+      "responsibility": "结算训练赛局分、空营仍记录的中标账以及固定训练局赛果。",
+      "consumers": [
+        "domain/step.js"
+      ]
+    },
+    {
+      "id": "standard-replay",
+      "paths": [
+        "domain/standard-replay.js"
+      ],
+      "responsibility": "兼容旧普通赛录像格式的编码与重放。",
+      "consumers": [
+        "domain/replay.js"
+      ]
+    },
+    {
       "id": "end",
       "paths": [
         "domain/end.js"
@@ -252,6 +295,26 @@
       ],
       "responsibility": "接收页面交互并串接当前项目状态与领域工作流。",
       "consumers": []
+    },
+    {
+      "id": "ui-auction-panel",
+      "paths": [
+        "ui/auction-panel.js"
+      ],
+      "responsibility": "提供同机密封报价、锁定状态、揭晓排局和训练赛重开界面。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-training-setup",
+      "paths": [
+        "ui/training-setup.js"
+      ],
+      "responsibility": "提供固定训练局、组别、冰道、逐队上限和两套总配额配置界面。",
+      "consumers": [
+        "main.js"
+      ]
     },
     {
       "id": "ui-board",
@@ -529,6 +592,72 @@
       "success": "双方最近壶同距时不应增加任一队的总分。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- tie"
+    },
+    {
+      "id": "auction",
+      "name": "暗标最优排局",
+      "entry": "main.js",
+      "module_ids": [
+        "auction",
+        "auction-opt"
+      ],
+      "steps": [
+        "两队密封整份报价，交接设备只显示锁定状态。",
+        "双方锁定后按逐局上限和两套总配额最大化中标价总和，无整场解则重新报价。"
+      ],
+      "success": "仅当存在满足配额的整场安排时揭晓最优排局。",
+      "failure": "报价、锁定、配额或最优性校验与约定不一致。",
+      "verification": "npm run check -- auction"
+    },
+    {
+      "id": "trainingEnd",
+      "name": "双账训练局结算",
+      "entry": "main.js",
+      "module_ids": [
+        "step",
+        "auction-end",
+        "scoring"
+      ],
+      "steps": [
+        "按锁定排局实打十投并照常裁决保护和营分。",
+        "关局把中标价另记给后手对手，空营也照记，两类总分合并判定赛果。"
+      ],
+      "success": "局分账、中标账和总分赛果互不串改。",
+      "failure": "队色、十投进度、中标账或赛果与实投不一致。",
+      "verification": "npm run check -- trainingEnd"
+    },
+    {
+      "id": "trainingReplay",
+      "name": "训练赛录像核验",
+      "entry": "main.js",
+      "module_ids": [
+        "replay",
+        "auction",
+        "auction-opt",
+        "step"
+      ],
+      "steps": [
+        "重建报价、锁定、最优排局和任意实投进度。",
+        "拒绝改动配额、排局、报价、实投或分账的录像。"
+      ],
+      "success": "合法训练录像完整恢复，篡改录像被拒绝。",
+      "failure": "重放状态与报价、安排或实投核对不一致。",
+      "verification": "npm run check -- trainingReplay"
+    },
+    {
+      "id": "trainingReopen",
+      "name": "训练赛重开",
+      "entry": "main.js",
+      "module_ids": [
+        "auction"
+      ],
+      "steps": [
+        "未揭录像只能重开为未报价，已揭录像可清空安排后重新走密封流程。",
+        "重开保留赛前固定配置但清空报价、锁定、排局和实投。"
+      ],
+      "success": "重开状态回到未报价且配置不变。",
+      "failure": "重开泄露报价、排局或保留实投进度。",
+      "verification": "npm run check -- trainingReopen"
     }
   ],
   "complexity": {
@@ -542,7 +671,11 @@
       "下局后手权",
       "常规局与加赛",
       "交换录像",
-      "同距判空白局"
+      "同距判空白局",
+      "密封报价",
+      "配额最优排局",
+      "双账结算",
+      "训练赛重开与录像核验"
     ]
   }
 }

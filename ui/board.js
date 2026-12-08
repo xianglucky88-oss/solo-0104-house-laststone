@@ -13,6 +13,11 @@ export function drawBoard(canvas, stones, counted, proposed) {
     if (counted.includes(s.id)) ring(s.x,s.y,0.65,'#142b30');
     ring(s.x,s.y,0.46,s.team === 'amber' ? '#cc781d' : '#15675c');
     ring(s.x,s.y,0.16,'#f6e7c0');
+    context.fillStyle = '#f6f4e8';
+    context.font = '0.42px system-ui';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(s.stone ?? '', s.x, s.y);
   }
   context.restore();
 }

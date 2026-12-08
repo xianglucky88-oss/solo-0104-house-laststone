@@ -236,6 +236,45 @@
       ]
     },
     {
+      "id": "training-stones",
+      "paths": [
+        "domain/training-stones.js"
+      ],
+      "responsibility": "提供训练壶名册、投手循环、用壶状态与标签所定义的领域计算或数据。",
+      "consumers": [
+        "domain/match.js",
+        "domain/bench.js",
+        "domain/opponent.js",
+        "domain/replay.js",
+        "ui/controls.js",
+        "ui/bench.js"
+      ]
+    },
+    {
+      "id": "wear",
+      "paths": [
+        "domain/wear.js"
+      ],
+      "responsibility": "提供 wearOffset、adjustedTarget 所定义的磨损横偏与纵距修正。",
+      "consumers": [
+        "domain/settle.js",
+        "main.js"
+      ]
+    },
+    {
+      "id": "bench",
+      "paths": [
+        "domain/bench.js"
+      ],
+      "responsibility": "提供 planThrow、withdrawStone、inspectBoth、shortageMessage 所定义的配壶校验与撤壶裁决。",
+      "consumers": [
+        "domain/step.js",
+        "domain/opponent.js",
+        "domain/replay.js",
+        "main.js"
+      ]
+    },
+    {
       "id": "transfer",
       "paths": [
         "domain/transfer.js"
@@ -252,6 +291,16 @@
       ],
       "responsibility": "接收页面交互并串接当前项目状态与领域工作流。",
       "consumers": []
+    },
+    {
+      "id": "ui-bench",
+      "paths": [
+        "ui/bench.js"
+      ],
+      "responsibility": "提供 drawBenches 所定义的两队训练壶架渲染与撤壶交互。",
+      "consumers": [
+        "main.js"
+      ]
     },
     {
       "id": "ui-board",
@@ -542,7 +591,11 @@
       "下局后手权",
       "常规局与加赛",
       "交换录像",
-      "同距判空白局"
+      "同距判空白局",
+      "训练壶与投手循环",
+      "磨损与投法限定",
+      "配壶可行性与撤壶",
+      "训练壶录像"
     ]
   }
 }

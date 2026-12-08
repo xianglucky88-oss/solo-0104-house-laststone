@@ -1,6 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>后手壶线</title><link rel="stylesheet" href="style.css"></head><body>
 <header><h1>后手壶线</h1><div id="score" class="score" aria-live="polite"></div></header>
 <main><section class="ice"><canvas id="sheet" width="300" height="800" aria-label="冰壶赛道"></canvas></section>
-<section class="bench"><form id="throw"><h2>下一投</h2><label>投法<select name="kind"></select></label><label>线路<select name="turn"></select></label><label>横向目标（米）<input name="x" type="range" min="0" max="12" step="0.1" value="6"></label><label>投量<input name="weight" type="range" min="0" max="1" step="0.01" value="0.6"></label><button id="deliver">投壶</button></form>
-<p id="notice" role="status"></p><section id="readings" aria-label="距壶心量测"></section><h2>最近投壶</h2><ol id="log"></ol>
+<section class="bench"><form id="throw"><h2 id="turn-title">下一投</h2><label>投法<select name="kind"></select></label><label>线路<select name="turn"></select></label><label>训练壶<select name="stone"></select></label><label>横向目标（米）<input name="x" type="range" min="0" max="12" step="0.1" value="6"></label><label>投量<input name="weight" type="range" min="0" max="1" step="0.01" value="0.6"></label><button id="deliver">投壶</button></form>
+<p id="notice" role="status"></p><section id="readings" aria-label="距壶心量测"></section>
+<h2>训练壶架（场务可分别操作两队）</h2><div id="benches" class="benches"></div>
+<h2>最近记录</h2><ol id="log"></ol>
 <footer><button id="reset">重新开赛</button><button id="save">下载录像</button><label class="file">打开录像<input id="load" type="file" accept="application/json,.json"></label></footer></section></main><script type="module" src="main.js"></script></body></html>

@@ -47,6 +47,38 @@
     {
       "workflow_id": "tie",
       "command": "npm run check -- tie"
+    },
+    {
+      "workflow_id": "wear",
+      "command": "npm run check -- wear"
+    },
+    {
+      "workflow_id": "rosterCycle",
+      "command": "npm run check -- rosterCycle"
+    },
+    {
+      "workflow_id": "kindLimit",
+      "command": "npm run check -- kindLimit"
+    },
+    {
+      "workflow_id": "withdraw",
+      "command": "npm run check -- withdraw"
+    },
+    {
+      "workflow_id": "shortage",
+      "command": "npm run check -- shortage"
+    },
+    {
+      "workflow_id": "fullEndReusesRoster",
+      "command": "npm run check -- fullEndReusesRoster"
+    },
+    {
+      "workflow_id": "replayWithWithdrawal",
+      "command": "npm run check -- replayWithWithdrawal"
+    },
+    {
+      "workflow_id": "legacyReplay",
+      "command": "npm run check -- legacyReplay"
     }
   ]
 }
